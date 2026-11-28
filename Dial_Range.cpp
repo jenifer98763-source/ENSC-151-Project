@@ -31,7 +31,7 @@ static void newRange() {
 }
 
 //displays values screen 
-static void valueScreen(int angle, bool isInRange, unsigned long progress, unsigned long remainingSec) {
+static void valueScreen(int angle, bool isInRange, unsigned long remainingSec) {
   lcd.setCursor(0, 0);
   lcd.print("S");
   lcd.print(stage);
@@ -46,13 +46,12 @@ static void valueScreen(int angle, bool isInRange, unsigned long progress, unsig
   lcd.print(angle);
   lcd.print(" ");
 
-  if (isInRange) { //in range = displays % progress
-    lcd.print(progress);
-    lcd.print("%      ");
-  } else { //else = displays time
-    lcd.print("Time ");
-    lcd.print(remainingSec);
-    lcd.print("s   ");
+  lcd.print("Time ");
+  lcd.print(remainingSec);
+  lcd.print("s   ");
+
+  if (isInRange) { //in range changes colour
+    lcd.setRGB(140,140,20);
   }
 }
 
@@ -67,7 +66,7 @@ static void reset0(int angle) {
   lcd.print(" -> 0      ");
 }
 
-//Function to restart from stage 1 if angle is time runs out
+//Function to restart from stage 1 if time runs out
 static void resetPuzzle() {
   stage = 1;
   holding = false;
@@ -120,6 +119,7 @@ static void begin_() {
   puzzleComplete = false;
   pinMode(PIN_ROTARY, INPUT);
   pinMode(PIN_BUTTON, INPUT);
+  Serial.begin(9600);
 
   newRange();
 
@@ -161,10 +161,9 @@ static bool update_ () {
     }
 
     unsigned long elapsed = millis() - holdStart; //calculate time elapsed when angle held
-    unsigned long percentage = min(100UL, (elapsed * 100UL) / holdMS); //calculate percentage
 
     lcd.setRGB(40, 180, 90);
-    valueScreen(angle, true, percentage, 0); 
+    valueScreen(angle, true, 0); 
 
     if (elapsed >= holdMS) { //dial at correct angle for >1.5s, trigger stage clear. Reset angle to 0.
       holding = false;
@@ -209,7 +208,7 @@ static bool update_ () {
 
     unsigned long remainingSec = (timeLimitMS - outElapsed + 999UL) / 1000UL; //calculate remaining time
     lcd.setRGB(40, 90, 200);
-    valueScreen(angle, false, 0, remainingSec);
+    valueScreen(angle, false, remainingSec);
   }
 
   return puzzleComplete;
