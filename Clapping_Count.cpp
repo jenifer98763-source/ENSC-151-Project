@@ -14,7 +14,7 @@ static bool wasTouched = false;
 static int buzzCount = 0;
 static int clapCount = 0;
 static bool puzzleComplete = false;
-static int thresholdValue = 600; // sound sensor threshold value
+static int thresholdValue = 700; // sound sensor threshold value
 
 void buzzer(int count);
 
