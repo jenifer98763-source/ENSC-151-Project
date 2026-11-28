@@ -58,7 +58,7 @@ static void valueScreen(int angle, bool isInRange, unsigned long progress, unsig
 
 //function to reset dial to 0 degrees to be used before starting each stage
 static void reset0(int angle) {
-  lcd.setRGB(210, 150, 30);
+  lcd.setRGB(200, 140, 0);
   lcd.setCursor(0, 0);
   lcd.print("Reset dial to 0 ");
   lcd.setCursor(0, 1);
@@ -76,7 +76,7 @@ static void resetPuzzle() {
   newRange();
 
   lcd.clear();
-  lcd.setRGB(200, 40, 40);
+  lcd.setRGB(255, 0, 0);
   lcd.setCursor(0, 0);
   lcd.print("Out of range!   ");
   lcd.setCursor(0, 1);
@@ -146,7 +146,7 @@ static bool update_ () {
       holding = false;
       newRange();
       lcd.clear();
-      lcd.setRGB(40, 90, 200);
+      lcd.setRGB(0, 0, 255);
     }
     delay(50);
     return false;
@@ -184,10 +184,11 @@ static bool update_ () {
         waitingForZero = true;
       } else {
         lcd.clear();
-        lcd.setRGB(40, 200, 140);
+        lcd.setRGB(0, 255, 0);
         lcd.setCursor(0, 0);
         lcd.print("Puzzle Solved!  ");
         puzzleComplete = true;
+        delay(3000);
       }
     }
   } else {
