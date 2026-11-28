@@ -67,7 +67,7 @@ static void reset0(int angle) {
   lcd.print(" -> 0      ");
 }
 
-//Function to restart from stage 1 if angle is out of range
+//Function to restart from stage 1 if angle is time runs out
 static void resetPuzzle() {
   stage = 1;
   holding = false;
@@ -78,7 +78,7 @@ static void resetPuzzle() {
   lcd.clear();
   lcd.setRGB(255, 0, 0);
   lcd.setCursor(0, 0);
-  lcd.print("Out of range!   ");
+  lcd.print("Out of time!   ");
   lcd.setCursor(0, 1);
   lcd.print("Restarting...   ");
   delay (3000);
