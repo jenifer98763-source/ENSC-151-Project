@@ -80,13 +80,13 @@ void chooseDifficulty() {
         // Set puzzle count
         if (difficulty == 0) {
           // Easy: 2
-          puzzleCount = 2;
+          puzzleCount = 3;
         } else if (difficulty == 1) {
           // Medium: 4
-          puzzleCount = 4;
+          puzzleCount = 5;
         } else {
           // Hard: 6
-          puzzleCount = 6;
+          puzzleCount = 7;
         }
 
         // Start the game after confirmation
