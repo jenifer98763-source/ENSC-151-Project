@@ -30,19 +30,12 @@ static void showInstructions() {
   lcd.setCursor(0, 0);
   lcd.print("Pick 0-270 deg  ");
   lcd.setCursor(0, 1);
-  lcd.print("Press btn->next ");
-  waitForButtonPress();
-  lcd.clear();
-  lcd.setCursor(0, 0);
-  lcd.print("LCD gives hint: ");
-  lcd.setCursor(0, 1);
-  lcd.print("Higher or Lower ");
-  waitForButtonPress();
+  lcd.print("LCD gives hint. ");
   lcd.clear();
   lcd.setCursor(0, 0);
   lcd.print("5 tries per rnd ");
   lcd.setCursor(0, 1);
-  lcd.print("Press btn->start");
+  lcd.print("Press btn start");
   waitForButtonPress();
 }
 
@@ -103,8 +96,8 @@ static bool update_ () {
         lcd.setCursor(0, 1);
         lcd.print("Target: ");
         lcd.print(targetAngle);
+        delay(3000);
         puzzleComplete = true;
-        return true;
       }
 
       triesLeft--; ////if not within target range, one less guess left
