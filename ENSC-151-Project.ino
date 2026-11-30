@@ -13,7 +13,7 @@ Servo groveServo;
 
 // GAME STATE
 Puzzle* allPuzzles[] = { &Touch_Count, &Clapping_Count, &Light_Lock_Puzzle, 
-                         &Secret_Press, &Dial_Range, &Dial_Range, &Angle_Guess};
+                         &Secret_Press, &Dial_Range, &Angle_Guess};
 const int NUM_PUZZLES = 6; // Change depending on how many puzzles are added
 
 Puzzle* order[NUM_PUZZLES];   // shuffled puzzles for this game
@@ -80,13 +80,13 @@ void chooseDifficulty() {
         // Set puzzle count
         if (difficulty == 0) {
           // Easy: 2
-          puzzleCount = 3;
+          puzzleCount = 2;
         } else if (difficulty == 1) {
           // Medium: 4
-          puzzleCount = 5;
+          puzzleCount = 4;
         } else {
           // Hard: 6
-          puzzleCount = 7;
+          puzzleCount = 6;
         }
 
         // Start the game after confirmation
@@ -158,7 +158,6 @@ void loop() {
   if (order[current]->update()) { // Start "loop()" for the active puzzle
     // Move index to next puzzle
     current++;
-
     // Check if all puzzles in difficulty are completed
     if (current >= puzzleCount) {
       lcd.clear();
