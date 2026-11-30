@@ -8,8 +8,9 @@
     Stage 1: Cover the light sensor until the reading drops below 200
              (on the sensor's 0-1023 scale), and hold it for 4 seconds.
     Stage 2: Shine a flashlight on the sensor until the reading rises above
-             700, and hold it for 4 seconds. This stage has a 10-second
-             time limit; if time runs out, the puzzle resets to Stage 1.
+             700, and hold it for 4 seconds. This stage has a 10-second 
+             (applies mid-hold) time limit; if time runs out, the puzzle
+             resets to Stage 1.
 
     On completing both stages, the LCD turns green and shows
     "Puzzle solved!".
@@ -75,13 +76,21 @@ void showCountdown(int secs) {
 }
 
 static void begin_() {
+  puzzleComplete = false;
+  stage = 1;
+  holdStart = 0;
+  stage2Start = 0;
+  lastPrint = 0;
+  shown = NONE;
+  
   Serial.begin(9600);
+
+  pinMode(PIN_LIGHT, INPUT);
   lcd.begin(16, 2);
   lcd.clear();
 }
 
 static bool update_() {
-
   int light = analogRead(PIN_LIGHT);
   unsigned long now = millis();
 
@@ -98,7 +107,7 @@ static bool update_() {
   int secsLeft = 0;
   if (stage == 2) {
     long remaining = (long)STAGE2_TIME_MS - (long)(now - stage2Start);
-    if (remaining <= 0 && holdStart == 0) {   // don't cut off someone mid-hold
+    if (remaining <= 0) {
       timeUp();
       return false;
     }
@@ -117,7 +126,7 @@ static bool update_() {
 
     if (held >= holdMs) {
       completeStage();
-      return false;
+      return puzzleComplete;
     }
 
     lcd.setRGB(255, 180, 0);
@@ -156,9 +165,8 @@ static bool update_() {
   if (puzzleComplete) {
     lcd.clear();
     lcd.setRGB(0, 255, 0);
-    lcd.clear();
     lcd.print("Puzzle solved!");
-    return puzzleComplete;
   }
+  return puzzleComplete;
 }
 Puzzle Light_Lock_Puzzle = { begin_, update_ };
