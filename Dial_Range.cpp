@@ -46,12 +46,12 @@ static void valueScreen(int angle, bool isInRange, unsigned long remainingSec) {
   lcd.print(angle);
   lcd.print(" ");
 
-  lcd.print("Time ");
-  lcd.print(remainingSec);
-  lcd.print("s   ");
-
-  if (isInRange) { //in range changes colour
+  if(isInRange) {
     lcd.setRGB(140,140,20);
+  } else {
+    lcd.print("Time ");
+    lcd.print(remainingSec);
+    lcd.print("s   ");
   }
 }
 
@@ -116,6 +116,7 @@ static void showInstructions() {
 
 //Main function
 static void begin_() {
+
   puzzleComplete = false;
   pinMode(PIN_ROTARY, INPUT);
   pinMode(PIN_BUTTON, INPUT);
@@ -162,7 +163,6 @@ static bool update_ () {
 
     unsigned long elapsed = millis() - holdStart; //calculate time elapsed when angle held
 
-    lcd.setRGB(40, 180, 90);
     valueScreen(angle, true, 0); 
 
     if (elapsed >= holdMS) { //dial at correct angle for >1.5s, trigger stage clear. Reset angle to 0.
@@ -210,7 +210,7 @@ static bool update_ () {
     lcd.setRGB(40, 90, 200);
     valueScreen(angle, false, remainingSec);
   }
-
+  delay(100);
   return puzzleComplete;
 }
 
